@@ -86,7 +86,8 @@ class SupplierLedger
             'supplier_name' => $purchase->supplier_name,
             'number' => $this->numbers->take((int) $purchase->company_id, 'supplier_bill', (int) $date->format('Ym')),
             'bill_date' => $date->toDateString(),
-            'description' => Str::limit(__('Purchase :number', ['number' => $purchase->number]).': '.$items, 500, '…'),
+            // The column holds 500 characters and the ellipsis is added after the limit, so cut one short.
+            'description' => Str::limit(__('Purchase :number', ['number' => $purchase->number]).': '.$items, 499, '…'),
             'reference' => $purchase->supplier_invoice_no,
             'notes' => $purchase->notes,
             'amount_cents' => (int) $purchase->total_cents,
@@ -105,7 +106,7 @@ class SupplierLedger
             'supplier_id' => $purchase->supplier_id,
             'supplier_name' => $purchase->supplier_name,
             'bill_date' => Carbon::parse($purchase->purchased_on)->toDateString(),
-            'description' => Str::limit(__('Purchase :number', ['number' => $purchase->number]).': '.$items, 500, '…'),
+            'description' => Str::limit(__('Purchase :number', ['number' => $purchase->number]).': '.$items, 499, '…'),
             'reference' => $purchase->supplier_invoice_no,
             'notes' => $purchase->notes,
             'amount_cents' => (int) $purchase->total_cents,
